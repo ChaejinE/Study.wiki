@@ -1,7 +1,8 @@
 <details>
-<summary># 📚 Kubernetes</summary>
+<summary>📚 Kubernetes</summary>
 <p>
 
+# Kubernetes
 ## 따배쿠
 ### 📕 [Ingress](https://github.com/ChaejinE/Study/wiki/Ingress---Nginx)
 
