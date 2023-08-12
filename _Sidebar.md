@@ -32,74 +32,58 @@
 </p>
 </details>
 
-<h1>
 <details>
 <summary>📚 NodeJS</summary>
 <p>
 
 </p>
 </details>
-</h1>
 
-<h1>
 <details>
 <summary>📚 FastAPI</summary>
 <p>
 
 </p>
 </details>
-</h1>
 
-<h1>
 <details>
 <summary>📚 Elastic Search</summary>
 <p>
 
 </p>
 </details>
-</h1>
 
-<h1>
 <details>
 <summary>📚 DB</summary>
 <p>
 
 </p>
 </details>
-</h1>
 
-<h1>
 <details>
 <summary>📚 AWS</summary>
 <p>
 
 </p>
 </details>
-</h1>
 
-<h1>
 <details>
 <summary>📚 Docker</summary>
 <p>
 
 </p>
 </details>
-</h1>
 
-<h1>
 <details>
 <summary>📚 Helm</summary>
 <p>
 
 </p>
 </details>
-</h1>
 
-<h1>
 <details>
 <summary>📚 Deep Learning</summary>
 <p>
 
 </p>
 </details>
-</h1>
