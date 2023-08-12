@@ -96,6 +96,8 @@
 <summary>📚 AWS</summary>
 <p>
 
+## 📕 [IAM](https://github.com/ChaejinE/Study/wiki/IAM---Basic)
+
 </p>
 </details>
 
@@ -109,6 +111,10 @@
 <details>
 <summary>📚 Helm</summary>
 <p>
+
+## 📕 [Helm Commands](https://github.com/ChaejinE/Study/wiki/Helm-Commnads)
+## 📗 [Built-in Object](https://github.com/ChaejinE/Study/wiki/Built-in-Objects)
+## 📘 [Custom Variables](https://github.com/ChaejinE/Study/wiki/Custom-Defined-Variable)
 
 </p>
 </details>
