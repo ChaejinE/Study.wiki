@@ -147,7 +147,7 @@
 </details>
 
 <details>
-<summary>📚 Deep Learning</summary>
+<summary>📚 Coding Test</summary>
 <p>
 
 # Coding Test
