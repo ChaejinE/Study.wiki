@@ -16,7 +16,7 @@
 
 <h1>
 <details>
-<summary>📚 NodeJS</summary>
+<summary>📚 Nginx</summary>
 <p>
 
 ## 📝 선수 지식
@@ -38,7 +38,7 @@
 
 <h1>
 <details>
-<summary>📚 Nginx</summary>
+<summary>📚 NodeJS</summary>
 <p>
 
 </p>
