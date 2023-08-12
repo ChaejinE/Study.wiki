@@ -1,4 +1,3 @@
-<h1>
 <details>
 <summary>📚 Kubernetes</summary>
 <p>
@@ -12,9 +11,7 @@
 
 </p>
 </details>
-</h1>
 
-<h1>
 <details>
 <summary>📚 Nginx</summary>
 <p>
@@ -34,7 +31,6 @@
 
 </p>
 </details>
-</h1>
 
 <h1>
 <details>
