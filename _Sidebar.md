@@ -12,7 +12,6 @@
 </p>
 </details>
 
-<h4>
 <details>
 <summary>📚 Nginx</summary>
 <p>
@@ -32,7 +31,6 @@
 
 </p>
 </details>
-</h4>
 
 <h1>
 <details>
