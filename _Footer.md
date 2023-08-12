@@ -1,7 +1,3 @@
-<details>
-<summary>📚 Kubernetes</summary>
-<p>
-
 # Kubernetes
 ## 따배쿠
 ### 📕 [Ingress](https://github.com/ChaejinE/Study/wiki/Ingress---Nginx)
@@ -9,13 +5,6 @@
 ## ETC
 ### 📕 [Kubernetes 1.24](https://github.com/ChaejinE/Study/wiki/Kubernetest-v-1.24-에-대해)
 ### 📕 [Ingress](https://github.com/ChaejinE/Study/wiki/Ingress---Nginx)
-
-</p>
-</details>
-
-<details>
-<summary>📚 Nginx</summary>
-<p>
 
 # Nginx
 ## 📝 선수 지식
@@ -31,21 +20,7 @@
 ### [초보자를 위한 가이드](https://github.com/ChaejinE/Study/wiki/Guide-for-beginner)
 ### [Nginx가 요청을 처리하는 방법](https://github.com/ChaejinE/Study/wiki/Nginx가-요청을-처리하는-방법)
 
-</p>
-</details>
-
-<details>
-<summary>📚 NodeJS</summary>
-<p>
-
 # NodeJS
-</p>
-</details>
-
-<details>
-<summary>📚 FastAPI</summary>
-<p>
-
 # FastAPI
 ## 📝 Pybo Wikibooks
 ### [0.-Project-Architecture](https://github.com/ChaejinE/Study/wiki/0.-Project-Architecture)
@@ -62,13 +37,6 @@
 ### [11.-Nginx](https://github.com/ChaejinE/Study/wiki/11.-Nginx)
 ### [12.-SSL](https://github.com/ChaejinE/Study/wiki/12.-SSL)
 
-</p>
-</details>
-
-<details>
-<summary>📚 Elastic Search</summary>
-<p>
-
 # Elastic Search
 ## ETC
 ### 🔖 [docker-compose setup](https://github.com/ChaejinE/Study/wiki/docker-compose-setup)
@@ -77,13 +45,6 @@
 
 ## 📚 Reference
 ### 🔖 [Guide Book](https://esbook.kimjmin.net/07-settings-and-mappings/7.2-mappings)
-
-</p>
-</details>
-
-<details>
-<summary>📚 DB</summary>
-<p>
 
 # DB
 ## 📂 SQL
@@ -95,43 +56,15 @@
 ### 🔖 [Tutorial Quick Guide](https://github.com/ChaejinE/Study/wiki/%5BRedis%5D-Tutorial-Quick-Guide)
 ### 🔖 [Python Redis](https://github.com/ChaejinE/Study/wiki/%5BRedis%5D-Python-Redis)
 
-</p>
-</details>
-
-<details>
-<summary>📚 AWS</summary>
-<p>
-
 # AWS
 ## 📕 [IAM](https://github.com/ChaejinE/Study/wiki/IAM---Basic)
 
-</p>
-</details>
-
-<details>
-<summary>📚 Docker</summary>
-<p>
-
 # Docker
-
-</p>
-</details>
-
-<details>
-<summary>📚 Helm</summary>
-<p>
 
 # Helm
 ## 📕 [Helm Commands](https://github.com/ChaejinE/Study/wiki/Helm-Commnads)
 ## 📗 [Built-in Object](https://github.com/ChaejinE/Study/wiki/Built-in-Objects)
 ## 📘 [Custom Variables](https://github.com/ChaejinE/Study/wiki/Custom-Defined-Variable)
-
-</p>
-</details>
-
-<details>
-<summary>📚 Deep Learning</summary>
-<p>
 
 # Deep Learning
 ## Nocode
@@ -143,5 +76,3 @@
 ### 📁 [One-Hot Encding](https://github.com/ChaejinE/Study/wiki/One-hot-encoding)
 ### 📁 [Cross Entropy, MultiClass Classification](https://github.com/ChaejinE/Study/wiki/Multi-Class-Classification)
 
-</p>
-</details>
