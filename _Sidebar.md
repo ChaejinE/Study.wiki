@@ -155,7 +155,7 @@
 ### 🔖 [Array](https://github.com/ChaejinE/Study/wiki/Array-%E2%80%90-Nocode)
 ### 🔖 [String](https://github.com/ChaejinE/Study/wiki/String-%E2%80%90-NoCode)
 
-## 📕 [Tip]()
+## 📕 [Tip](https://github.com/ChaejinE/Study/wiki/Coding-Test-%E2%80%90-Tip)
 
 
 </p>
