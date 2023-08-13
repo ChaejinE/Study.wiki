@@ -52,3 +52,6 @@ a b c a b d        (1) # mismatch
 - 각 단어의 알파벳 개수로 hash의 key를 두는 방식으로 개선
   - ```aba```(value) -> ```a2b1```(key)
   - Time : O(nxm), Space : O(nxm)
+
+# [Longest Substring Without Repeating Characters](https://youtu.be/cFUgQKyTda4) - [leetcode 3](https://leetcode.com/problems/longest-substring-without-repeating-characters/description/)
+- Hash Table을 통해 반복되는 것을 Check하면서 max substring length를 찾는 문제
