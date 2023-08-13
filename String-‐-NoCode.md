@@ -33,7 +33,7 @@ a b c a b d        (1) # mismatch
 - 먼저, Input의 Hash를 구한다. Input의 size와 동일한 Window로 Sliding Matching을 한다.
 - Sliding Window를 Hashing 비교 및 Hash 충돌을 대비한 매칭으로 해결한다.
 
-# [Palindrome](https://youtu.be/Yjgmw3rMof4) - [leetcode 125](), [leetcode 680]()
+# [Palindrome](https://youtu.be/Yjgmw3rMof4) - [leetcode 125](https://leetcode.com/problems/valid-palindrome/description/), [leetcode 680]()
 - 앞에서나 뒤에서 읽어도 같은 것
 - 스페이스(' '), ?와 같은 특수문자에 대해 필터링해야하면, 문자열의 [아스키코드](https://ko.wikipedia.org/wiki/ASCII)를 아는 것이 중요할 수 있다.
 - 보통 투 포인터의 String Matching으로 해결되며 꼬아놓았을 때, 어떻게 해야 String Matching으로 만들어서 풀어낼지에대한 아이디어를 찾아야된다.
