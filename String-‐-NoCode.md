@@ -44,3 +44,11 @@ a b c a b d        (1) # mismatch
 - ```/10```, ```%10``` 을 통해 carry, 나머지를 통해 사칙 연산 결과를 두면된다.
 - dynamic array의 특성상 push_front의 경우 지속적으로 재배열하는 O(n)연산을 없애기 위해 push_back 이후 reverse를 하는 것이 좋다. 
 - Variation으로 float, 2진수, Substract, Multiply 등이 있다.
+
+# [Group Anagram](https://youtu.be/5BRmT4VTEpo) - [leetcode 49](https://leetcode.com/problems/group-anagrams/description/)
+- Anagram : 순서와 상관 없이 똑같은 알파벳으로 이루어진 것을 아나그램이라한다.
+- 전부 Sorting한 후 O(mxnlogn) + 해당 값을 hash 자료형 생성 후 Push O(1)
+  - Space는 O(nxm) : hash
+- 각 단어의 알파벳 개수로 hash의 key를 두는 방식으로 개선
+  - ```aba```(value) -> ```a2b1```(key)
+  - Time : O(nxm), Space : O(nxm)
