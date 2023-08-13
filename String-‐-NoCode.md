@@ -38,7 +38,7 @@ a b c a b d        (1) # mismatch
 - 스페이스(' '), ?와 같은 특수문자에 대해 필터링해야하면, 문자열의 [아스키코드](https://ko.wikipedia.org/wiki/ASCII)를 아는 것이 중요할 수 있다.
 - 보통 투 포인터의 String Matching으로 해결되며 꼬아놓았을 때, 어떻게 해야 String Matching으로 만들어서 풀어낼지에대한 아이디어를 찾아야된다.
 
-# [Add Strings](https://youtu.be/9RkQ4CmXHKY) - [leetcode 415]()
+# [Add Strings](https://youtu.be/9RkQ4CmXHKY) - [leetcode 415](https://leetcode.com/problems/add-strings/description/)
 - string 값 arg1, arg2를 더하는 문제
 - 숫자로 변환해서 더하면 되지 않나 ? -> 32/64 bit로 처리하기 어려운 매우 큰 수라는 제한이 생기면 못하는 방법이다.
 - ```/10```, ```%10``` 을 통해 carry, 나머지를 통해 사칙 연산 결과를 두면된다.
