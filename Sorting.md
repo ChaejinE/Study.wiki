@@ -71,3 +71,32 @@ Selection Sorting !
 - 두 섹션마다 Merge 시, Two Pointer를 통해 Merge 해 나간다.
 - Time Complexity : O(nlogn)
 - Stable
+
+# [Quick Select](https://youtu.be/n4zBdbVaMgE)
+- n 번째로 큰 수 찾기
+  - 전체 정렬 후 뒤에서 2번째 return O(nlogn)
+  - Heap 사용 시 O(nlogk)
+- pivot을 두고 그 보다 작은 값들을 좌측에 몰아두고, 큰 값들을 우측에 몰아둔다.
+
+```
+3 5 9 1 2 4 7
+
+1 2 3 |4| 5 7 9
+```
+- 뒤에서 두번째 값으로 pivot이 4가된다.
+- Partitioning 개념이다.
+
+```
+3 5 9 1 2 4 7
+3 5 9 1 2 7 4 (4, 7 Swap)
+3 2 9 1 5 7 4 (2, 5 Swap)
+```
+- pivot으로 잡은 4를 맨 마지막과 Swap
+- pointer 2개를 두고, 맨 앞, 맨 뒤로 각각 배치한다.
+- 맨 앞 포인터는 pivot보다 작으면 증가 크면 stop
+- 맨 뒤 포인터는 Pivot보다 크면 감소 작으면 stop
+- 둘 다 stop일 때 Swap 이후 반복
+- 포인터들이 엇갈리면 Break 한다.
+- 이를 수행하면 엇갈린 지점을 기준으로 좌측에는 Pivot보다 작은 값이, 우측에는 Pivot보다 큰 값들이 위치하게 되며 맨 뒤 포인터와 Pivot을 Swap 해주면 된다.
+- 만약 2번째로 큰수를 알게되는 것이라면, 오른쪽 부분을 Partioning을 반복하면, 최종 Pivot이 구하고자하는 것이 될 것이다.
+- Worst : O(n^2), Best : O(n), Avg : O(n)
