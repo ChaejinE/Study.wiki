@@ -1,0 +1,73 @@
+# [Bubble Sorting](https://youtu.be/s3FdRKHTp_o)
+- Sorting의 핵심아이디어가 코딩 테스트의 직관적 느낌에 도움을 준다.
+  - Sorting을 아는게 중요한게 아님.
+
+```
+9 3 5 7 1
+3 9 5 7 1
+3 5 9 7 1
+3 5 7 9 1
+3 5 7 1 9
+```
+- Bubble로 두 수를 가뒀다고 생각각하여 처음에는 9, 3을 비교하여 앞의 숫자보다 뒤의 숫자가 더 작은 경우 Swap 해준다.
+
+```
+3 5 7 1 9 (3, 5)
+3 5 7 1 9 (5, 7)
+3 5 1 7 9 (7, 1 - Swap !)
+```
+- 큰 숫자들이 점점 뒤로 넘어간다.
+- Time Complexity : O(n^2) avg
+- **Stable Sorting**이다.
+  - Sorting에서 Stable이냐 아니냐는 중요한 속성이다.
+  - 같은 기준에서 값들이 정렬 순서가 유지되지 않는 것을 말한다.
+
+# [Insertion Sorting](https://youtu.be/TyF-UHnoqw4)
+```
+9 3 5 7 1 (3 ? - 9앞에)
+3 9 5 7 1 (5 ? - 3, 9 사이)
+3 5 9 7 1 (7 ? - 5, 9 사이)
+3 5 7 9 1
+1 3 5 7 9
+```
+- 두번째 원소부터 자신이 앞의 원소들 중 어디로 들어가야하는지 O(n)으로 탐색하여 판단 후 삽입한다.
+- TimeComplexity : O(n^2)
+- Stable
+
+# [Selection Sorting](https://youtu.be/AWEevNhJVjs)
+```
+3 5 9 1 7
+1 5 9 3 7
+1 3 9 5 7
+1 3 5 9 7
+1 3 5 7 9
+```
+- 원소를 순회하면서 해당 번째에 들어가야할 숫자를 찾는 알고리즘이다.
+- 첫 번째자리에 올 숫자는 가장 작은 값 1 을 찾아 Swap (3, 1)
+- 두 번째자리에 올 숫자는 5, 9, 3, 7 중에 가장 작은 값 3 을 찾아 Swap (5, 3)
+- 이렇게 n 번째 자리에 올 숫자를 Swap 해준 다음 범위에서 찾아 Selection하여 Swap 한다.
+- Time Complexity : O(n^2)
+- Unstable
+
+```
+7a 7b 5a 5b 3c
+Selection Sorting !
+3c 5a 5b 7b 7a
+```
+- 7a 7b가 7b 7a로 기존 정렬이 유지되지 않아 Stable하지않다.
+
+# [MergeSort]()
+- Recursive Implementation이 더 쉽다.
+
+```
+7 3 1 | 5 6 4 2
+7 | 3 1 | 5 6 | 4 2
+7 | 3 | 1 | 5 | 6 | 4 | 2
+7 | 1   3 | 5   6 | 2   4
+1   3   7 | 2   4   5   6
+1   2   3   4   5   6   7
+```
+- Recursive하게 반으로 나눠나가면 원소가 1개가 될 때까지 쪼개진다.
+- 두 섹션마다 Merge 시, Two Pointer를 통해 Merge 해 나간다.
+- Time Complexity : O(nlogn)
+- Stable
