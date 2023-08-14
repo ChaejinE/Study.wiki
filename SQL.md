@@ -755,3 +755,54 @@ select * into stock from stock2
 ```
 - 위처럼 쿼리문으로 stock2라는 다른 테이블의 값을 복사해올 수 있다.
 - table 복사를 통해 테스트하고, 임시로 사용하기 위한 데이터를 만들 때 사용한다.
+
+# Update/Delete
+```sql
+update stock 
+set 가격 = 1000
+where id = 1;
+```
+- update는 update, set, where 이 3가지로 Data를 수정한다.
+  - ```update <table>```, ```set col1 = value, col2 = value```, ```where <condition>```
+  - 여기서 set에서 '='는 대입(assign) 기능이다.
+
+```sql
+update stock 
+set 가격 = 가격 + 100
+where id = 1;
+```
+- 기존 Column에서 id = 1 Data의 값에 100원이 더해진다.
+- ```where```이 빠지면 set에서 설정한 column의 모든 Data에 적용되니 실무에서 대참사가 일어날 수 있다. 주의하자.
+
+```sql
+insert into stock (id, 상품명, 가격) values (10000, '테스트', 1000);
+delete
+from stock 
+where id = 10000;
+```
+- id 10000의 Data를 Insert 해주고, delete 해주는 예시다.
+- 행을 삭제하려면 ```delete / from / where``` 이 3가지를 해야된다. ```delete/ from```만으로 delete를 해버리면, table의 모든 컬럼의 데이터가 날아가니 주의하자. 
+- 삭제하려는 Table에 Foreign Key로 사용중인 Column이 존재한다면, 해당 행은 삭제가 불가능하다.
+
+```sql
+update A inner join B on <condition>
+set 
+where <row condition>
+```
+- join table도 update 사용이 가능하다.
+
+```sql
+delete 
+from A inner join B on <condition>
+where <row condition>
+```
+- join table도 delete 사용이 가능하다.
+
+```sql
+delete A
+from A inner join B on <condition>
+where <row condition>
+```
+- delete 뒤에 table명이 명확히 들어가면 join된 table에서 A Table의 안에서의 정보만이 삭제된다.
+- 전부 다 삭제하고 싶으면 A, B 라고 두면 된다.
+TODO: Postgresql에서는 위 내용이 안된다.
