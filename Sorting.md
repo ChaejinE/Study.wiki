@@ -107,7 +107,7 @@ Selection Sorting !
 
 ```
 7 3 4 2 5 1
-7 1 4 2 5 3 (Pivot을 3으로 잡고 맨 마지막 원소와 Swap)
+7 1 4 2 5 3 (Pivot을 3으로 잡았다고 가정, 이후 맨 마지막 원소와 Swap)
 p1      p2
 
 [2 1] 3 [7 5 4]
@@ -135,3 +135,113 @@ p1      p2
 - Best Case : Pivot을 잘 잡아서 절반 Size로 Partitioning이 되는 경우
 - Time Complexity : O(nlogn), n번의 Partitioning Procedure(Sliding + Swap), logn 번의 Partitioning Process 수행
 - **Quick 정렬은 Unstable하다.**
+
+# [Heap Sort](https://youtu.be/gB7qYgikT1Y)
+- Heap : Binary Tree ex ```[1, 3, 5, 7 ,9]```
+```
+    9
+  7     5
+ 1  3 
+```
+- 부모가 자식노드보다 항상 크다.
+- max값에 O(1)으로 접근 가능
+
+```
+    9
+  7     5
+ 1  3 11
+```
+- Insertion 시, Completed binary tree 특성으로 인해 오른쪽 노드의 왼쪽 자식부터 채운다. 위는 11을 Insertion한 예시다 O(logn)의 Time Complexity다.
+
+```
+    9
+  7     11
+ 1  3 5
+
+
+    11
+  7     9
+ 1  3 5
+
+    11
+  7     9
+ 1  3 5  10
+
+     11
+  7     10
+ 1  3 5  9
+```
+- Insertion한 자식이 부모와 비교하여 Swap 하며 정렬된다.
+
+```
+     11 (pop)
+  7     10
+ 1  3 5  9
+
+     9
+  7     10
+ 1  3 5  
+
+     10 (pop)
+  7     9
+ 1  3 5
+
+     5
+  7     9
+ 1  3 
+
+     9
+  7     5
+ 1  3 
+```
+- pop 시에는 max 값을 pop 해준 후, 마지막 원소와 swap해준다. (root, last idx swap)
+- 그 이후 Children과 비교하여 가장 큰 숫자와 Swap 한다.
+- Time Complexity : O(logn)
+- Heap을 Build 하는 데에는 O(n)이 걸린다 (Taylor)
+```python
+import heapq
+
+nums = [9, 7, 5, 3, 1]
+heapq.heapify(nums)
+heapq.heappop(nums)
+heapq.heappop(nums)
+```
+- 위를 이용하면 k 번째로 큰 원소를 찾으려면 k-1번 pop하면된다는 사실도 알 수 있다. 
+- 이는 배열로도 표현이 가능하다.
+```
+ 9   7   5   1   3
+(0) (1) (2) (3) (4)
+```
+- 특정 idx 노드에서 부모 노드를 index tracking 하면, ```(idx-1)//2``` 이다.
+- 특정 idx 노드에서 left 자식 노드를 index tracking 하면, ```2*idx + 1```
+  - right : ```2*idx + 2```
+```
+9   7   5   1   3   11
+9   7  11   1   3   5
+11  7   9   1   3   5
+```
+- 삽입 시, 위 공식을 이용해 Bubble Swap하면 된다.
+
+```
+11  7   9   1   3   5
+    7   9   1   3   5 (11 pop)
+5   7   9   1   3 (swap first last)
+9   7   5   1   3 (5와 right node swap)
+```
+- deletion 연산도 공식을 통해 tree에서와 같은 알고리즘으로 swap 한다.
+
+- maxHeap : 부모가 자식보다 큰 Tree
+- Heap을 이용한 정렬. maxHeap으로는 오름차순 정렬이 가능하다.
+
+```
+3 5 7 9 4 2
+9 5 7 3 4 2 (max heapify)
+
+7 5 2 3 4 | 9 (pop root(9)한 후에 max heapify)
+5 4 2 3 |7 9 (pop root(7)한 후에 max heapify)
+...
+2 3 4 5 7 9
+```
+- max heapify O(n) + Pop n번 반복 O(nlogn) = O(nlogn)
+- Unstable
+
