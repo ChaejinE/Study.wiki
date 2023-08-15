@@ -322,3 +322,4 @@ p
 0 0 1 0 5 5 (-1 1 1 3 3 3)
 0 0 1 3 5 5 (-1 1 1 2 3 3)
 ```
+- 특이한 방식의 Counting Sort이지만, accumulate array 방식을 도입하면서, Stable Sort 속성을 만들어준다.
