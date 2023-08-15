@@ -230,6 +230,32 @@ heapq.heappop(nums)
 ```
 - deletion 연산도 공식을 통해 tree에서와 같은 알고리즘으로 swap 한다.
 
+## Heapify
+```python
+import heapq
+heapq.heapify()
+```
+
+```cpp
+std::make_heap()
+```
+
+```
+1 3 5 7 9 4 6
+
+   1
+ 3   5
+7 9 4 6
+```
+- heap 의 관계가 만족되는지 Check 후 heapify
+  - 6.. Select ! (오른쪽 -> 왼쪽 방향으로)
+  - 5 (7 9) 4 6 => 6 (7 9) 4 5 <5, 6 swap>
+  - 3 (5) 7 9 => 9 (5) 7 3 <3, 9 swap>
+  - 1 9 5 7 3... => 9 1 5 7 3 ... <1, 9 swap>
+  - 9 1 (5) 7 3 => 9 7 (5) 1 3 < 1, 7 swap>
+  - 9 7 (5) 1 3 => 1, 3 모두 자식 노두가 없으므로 Stop
+- Time Complexity : O(n)
+
 - maxHeap : 부모가 자식보다 큰 Tree
 - Heap을 이용한 정렬. maxHeap으로는 오름차순 정렬이 가능하다.
 
@@ -237,11 +263,11 @@ heapq.heappop(nums)
 3 5 7 9 4 2
 9 5 7 3 4 2 (max heapify)
 
-7 5 2 3 4 | 9 (pop root(9)한 후에 max heapify)
-5 4 2 3 |7 9 (pop root(7)한 후에 max heapify)
+7 5 2 3 4 | 9 (pop root(9)한 후에 맨 뒤로 보내주고, max heapify)
+5 4 2 3 |7 9 (pop root(7)한 후에 9를 제외한 맨 뒤로 보내주고, max heapify)
 ...
 2 3 4 5 7 9
 ```
-- max heapify O(n) + Pop n번 반복 O(nlogn) = O(nlogn)
+- max heapify O(n) + Pop(O(logn)) n번 반복 O(nlogn) = O(nlogn)
 - Unstable
 
