@@ -271,3 +271,54 @@ std::make_heap()
 - max heapify O(n) + Pop(O(logn)) n번 반복 O(nlogn) = O(nlogn)
 - Unstable
 
+# [Counting Sort](https://youtu.be/Urmb0FpW6Hk)
+- Time Complexity : O(n + alpha)
+  - alpha 가 뭐냐에따라 O(nlogn) 보다 좋은 솔루션일 수 있다.
+
+```
+3 3 2 1 2
+
+1 2 2 3 3
+```
+- 1 1개, 2 2개, 3 2개 순서로 출력
+
+```
+3 4 0 1 2
+
+1 1 1 1 1 (count array)
+1 2 3 4 5 (accumulate array) : 각 숫자들이 끝나는 위치 정보가 담긴다. 말 그대로 누적합을 하면된다. 각 인덱스의 누적합은 각 숫자마다 필요한 칸을 확보하는 것과 같다. 
+-
+-1
+0 1 2 3 4 (offseted acc array): index는 0부터 시작이므로 offset -1을 해준다.
+
+3 4 0 1 2 에서 맨 뒤에서 부터 찾아 위치정보에 따라 sorted array에 기록한다.
+        p
+
+2 ? offseted accumulate array 에서 2 이므로 sorted array에서 2 index에 써진다. offsted accumulate array에서 2는 1로 줄어든다 (2-1 = 1)
+
+0 1 1 3 4 (offsted acc array)
+```
+
+```
+3 0 5 1 0 5
+
+2 1 0 1 0 2 : 0이 2개 1이 1개...
+
+2 3 3 4 4 6 (accumulated array)
+1 2 2 3 3 5 (offseted)
+
+3 0 5 1 0 5
+        <-p
+        p
+      p
+    p
+  p
+p
+
+0 0 0 0 0 5 (1 2 2 3 3 4)
+0 0 0 0 0 5 (0 2 2 3 3 4)
+0 0 1 0 0 5 (0 1 1 3 3 4)
+0 0 1 0 5 5 (0 1 1 3 3 3)
+0 0 1 0 5 5 (-1 1 1 3 3 3)
+0 0 1 3 5 5 (-1 1 1 2 3 3)
+```
