@@ -100,3 +100,38 @@ Selection Sorting !
 - 이를 수행하면 엇갈린 지점을 기준으로 좌측에는 Pivot보다 작은 값이, 우측에는 Pivot보다 큰 값들이 위치하게 되며 맨 뒤 포인터와 Pivot을 Swap 해주면 된다.
 - 만약 2번째로 큰수를 알게되는 것이라면, 오른쪽 부분을 Partioning을 반복하면, 최종 Pivot이 구하고자하는 것이 될 것이다.
 - Worst : O(n^2), Best : O(n), Avg : O(n)
+
+# [Quick Sort](https://youtu.be/slL5GQNHYx8)
+- Partitioning을 통한 Sorting
+  - Partitioning : ```smaller``` < Pivot < ```bigger```
+
+```
+7 3 4 2 5 1
+7 1 4 2 5 3 (Pivot을 3으로 잡고 맨 마지막 원소와 Swap)
+p1      p2
+
+[2 1] 3 [7 5 4]
+[1 2] 3 [4 5 7]
+```
+- p1이 pivot보다 작으면 오른쪽으로 이동, p2가 pivot보다 크면 왼쪽으로 이동하면서 그렇지 않은 경우 멈춰서 둘다 멈춰있으면 p1, p2를 swap 한다. 이는 p1, p2가 엇갈릴 때까지 반복되며 엇갈리면 p1과 pivot은 swap한다.
+- 마지막으로 swap한 Index를 기준으로 왼쪽은 Pivot보다 작은 값들, 오른쪽은 Pivot보다 큰 값들이 모여있을 것이다.
+- 각 Pivot의 왼쪽 오른쪽을 Recursive하게 위 방식으로 Partitioning을 진행하면 정렬이 된다. 이게 Quick Sort다.
+
+```
+[ 7 3 4 2 5 1 ]
+[ ...       7 ]
+[ ...     5 7 ]
+...
+```
+- Worst Case : Pivot을 계속 잘 못 잡는 경우
+- Pivot을 마지막으로 Swap해서 위치시키면 Partitioning이 안될 수 있다.
+- 이러면 Worst Case는 O(n^2)의 Time Complexity가 된다.
+
+```
+[ 7 3 4 2 5 1 ]
+[ [...] 4 [...] ]
+...
+```
+- Best Case : Pivot을 잘 잡아서 절반 Size로 Partitioning이 되는 경우
+- Time Complexity : O(nlogn), n번의 Partitioning Procedure(Sliding + Swap), logn 번의 Partitioning Process 수행
+- **Quick 정렬은 Unstable하다.**
