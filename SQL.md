@@ -16,6 +16,7 @@
 12. [📌 정규화](#정규화)  
 13. [📌 JOIN](#join)
 14. [📌 INSERT](#insert)
+15. [📌 Union](#Union)
 ---
 
 # Overview
@@ -806,3 +807,47 @@ where <row condition>
 - delete 뒤에 table명이 명확히 들어가면 join된 table에서 A Table의 안에서의 정보만이 삭제된다.
 - 전부 다 삭제하고 싶으면 A, B 라고 두면 된다.
 TODO: Postgresql에서는 위 내용이 안된다.
+
+# Union
+```sql
+select * from stock
+union
+select * from stock2
+```
+- select 결과를 합쳐준다.
+
+```sql
+select * from stock where id = 1
+union
+select * from stock where id = 100
+```
+- ```select * from stock where id = 1 or 100```과 같은 효과를 낼 수도 있다.
+- *주의할 점*은 Column의 개수만 가지고 있어야한다. MySQL에서는 컬럼명이 달라도 개수만 같으면 된다.
+  - 이렇다고 Column 명을 다르게 두고 사용하는 것은 바람직하지 않은 것 같다.
+- Union 시에는 중복 데이터는 제거해주며 중복데이터 쓰려면 ```union all```을 쓰면 된다.
+- Join은 table을 양 옆으로 붙이고 싶을 떄 쓰는 것과 비슷하고 union은 수직으로 붙이고 싶을 때 사용한다.
+
+# view
+- view는 가상의 테이블이며 테이블 처럼 사용할 수 있다.
+```sql
+create view <view> as
+select col1, col2, ...
+from <table>
+```
+- view를 생성하는 방버이다.
+- select로 찾았던 행들을 테이블로 저장하고 싶을 때 사용한다.
+
+```sql
+create view vew2 as
+select 상품명
+from product 
+inner join sales
+on sales.id = product.id;
+```
+- select에서 *을 사용하면, 테이블에 id라는 중복 컬럼이 있어서 Postgresql에서는 오류가난다. 컬럼을 명확히 해야할 것 같다.
+---
+- 복잡한 join 결과들을 view로 만들어 두면 재사용할 수 있어 편리해진다.
+- 실제 테이블은 아니라서 용량을 많이 차지하지 않는다.
+- table에 컬럼 변경 필요 시 veiw 만들어서 먼저 실험 가능
+- view안에서 또 select해서 view를 만들수도 있다.
+- view는 실제 테이블이 생성되는게 아니라 select 문법을 테이블형태로 눈속임해주는 것 뿐이다.
