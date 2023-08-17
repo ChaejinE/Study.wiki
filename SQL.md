@@ -851,3 +851,32 @@ on sales.id = product.id;
 - table에 컬럼 변경 필요 시 veiw 만들어서 먼저 실험 가능
 - view안에서 또 select해서 view를 만들수도 있다.
 - view는 실제 테이블이 생성되는게 아니라 select 문법을 테이블형태로 눈속임해주는 것 뿐이다.
+
+# Stored procedure
+- sql 쿠ㅓ리문을 한 단어로 축약. 즉, 함수와 같다.
+
+<div align="center">
+
+![functions](image.png)
+
+</div>
+- Postgresql 에서는 Functions로 되어있다.
+- ```get_all```이라는 Function을 만들어보자.
+  - 우클릭 -  Create new funnction
+
+```sql
+CREATE OR REPLACE function public.get_all()
+RETURNS TABLE (
+    id int4,
+    상품명 varchar(50),
+    가격 int4
+) AS $$
+BEGIN
+    RETURN QUERY SELECT * FROM product WHERE price > 5000;
+END;
+$$ LANGUAGE plpgsql;;
+```
+- Postgresql은 생각보다 만드는게 복잡했다.
+- Table을 Return 해주면 위처럼 데이터 타입과 리턴할 Column명 리스트를 적어줘야된다..
+- Return querty 실행으로 쿼리를 작성해준다.
+- ```call get_all()```을 하면 실행된다. TODO: Postgresql에서 안됨
